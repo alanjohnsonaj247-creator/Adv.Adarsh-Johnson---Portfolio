@@ -16,7 +16,7 @@ const universityDegrees: EducationItem[] = [
     degree: "LL.B (Bachelor of Laws)",
     institution: "Government Law College, Trivandrum, Kerala",
     year: "2025",
-    result: "First Class (65.3%)",
+    result: "First Class",
     details: "Acquired deep understanding of litigation preparation, drafting, constitutional law, and procedural codes.",
   },
   {
@@ -30,7 +30,7 @@ const universityDegrees: EducationItem[] = [
     degree: "B.Sc. Physics",
     institution: "Sree Narayana College, Kollam, Kerala",
     year: "2020",
-    result: "CGPA 7.7 (Out of 10)",
+    result: "First Class",
     details: "Developed advanced analytical thinking and research skills. Served as College Magazine Editorial Board Member and Science Club Convenor.",
   },
 ];
@@ -59,7 +59,7 @@ export default function Education() {
       <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
+
         {/* Section Header */}
         <div className="flex flex-col mb-16 space-y-1">
           <span className="font-serif italic text-base text-primary">
@@ -93,14 +93,14 @@ export default function Education() {
                     </span>
                     <GraduationCap className="text-primary/70" size={20} />
                   </div>
-                  
+
                   <h4 className="font-serif text-2xl font-bold text-charcoal tracking-wide mb-1 leading-snug">
                     {item.degree}
                   </h4>
                   <p className="text-sm font-semibold text-charcoal/80 mb-4">
                     {item.institution}
                   </p>
-                  
+
                   {item.details && (
                     <p className="text-sm text-charcoal/70 mb-6 leading-relaxed">
                       {item.details}
@@ -139,14 +139,14 @@ export default function Education() {
                     </span>
                     <GraduationCap className="text-primary/70" size={20} />
                   </div>
-                  
+
                   <h4 className="font-serif text-2xl font-bold text-charcoal tracking-wide mb-1 leading-snug">
                     {item.degree}
                   </h4>
                   <p className="text-sm font-semibold text-charcoal/80 mb-4">
                     {item.institution}
                   </p>
-                  
+
                   {item.details && (
                     <p className="text-sm text-charcoal/70 mb-6 leading-relaxed">
                       {item.details}

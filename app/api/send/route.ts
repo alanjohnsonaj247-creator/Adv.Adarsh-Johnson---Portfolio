@@ -47,10 +47,13 @@ export async function POST(req: NextRequest) {
 
     // Send email
     const info = await transporter.sendMail({
-      from: `"${name}" <${user}>`, // Prefills sender's name while using authenticated SMTP user
+      from: `"Portfolio Contact Form" <${user}>`, // Fixed display name avoids email spoofing spam triggers
       to,
       replyTo: email, // Direct replies back to the user's email
       subject: emailSubject,
+      text: `New Portfolio Inquiry\n\nFull Name: ${name}\nEmail: ${email}\nPractice Area: ${subject}${
+        otherSubject ? ` (${otherSubject})` : ""
+      }\n\nStatement of Case / Inquiry Details:\n${message}`,
       html: `
         <div style="font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.6; color: #222; max-width: 600px; margin: 0 auto; background-color: #faf9f6; border: 1px solid #e5e3dd; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <!-- Header Banner -->
