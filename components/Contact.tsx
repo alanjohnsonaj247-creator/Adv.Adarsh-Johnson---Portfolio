@@ -35,6 +35,7 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [errors, setErrors] = useState<{ [key: string]: boolean }>({});
 
   const selectRef = useRef<HTMLSelectElement>(null);
@@ -99,25 +100,46 @@ export default function Contact() {
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       setSubmitStatus("error");
+      setErrorMessage("Please fill out all fields correctly before submitting.");
       return;
     }
 
     setErrors({});
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setErrorMessage("");
 
-    // Simulate API submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitStatus("success");
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        otherSubject: "",
-        message: "",
+    try {
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
       });
-    }, 1500);
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setSubmitStatus("success");
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          otherSubject: "",
+          message: "",
+        });
+      } else {
+        setSubmitStatus("error");
+        setErrorMessage(result.error || "An error occurred while sending your message. Please try again.");
+      }
+    } catch (error: any) {
+      setSubmitStatus("error");
+      setErrorMessage("Failed to send message. Please check your network connection and try again.");
+      console.error("Contact Form Submission Error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (
@@ -254,6 +276,7 @@ export default function Contact() {
                       Your Name
                     </label>
                     <input
+                      suppressHydrationWarning
                       type="text"
                       id="name"
                       name="name"
@@ -273,6 +296,7 @@ export default function Contact() {
                       Email Address
                     </label>
                     <input
+                      suppressHydrationWarning
                       type="email"
                       id="email"
                       name="email"
@@ -293,6 +317,7 @@ export default function Contact() {
                     Nature of Case / Consultation
                   </label>
                   <select
+                    suppressHydrationWarning
                     ref={selectRef}
                     id="subject"
                     name="subject"
@@ -325,6 +350,7 @@ export default function Contact() {
                       Please Specify Case Type / Explanation
                     </label>
                     <input
+                      suppressHydrationWarning
                       type="text"
                       id="otherSubject"
                       name="otherSubject"
@@ -346,6 +372,7 @@ export default function Contact() {
                     Brief Statement of Facts / Inquiry
                   </label>
                   <textarea
+                    suppressHydrationWarning
                     id="message"
                     name="message"
                     required
@@ -361,6 +388,7 @@ export default function Contact() {
 
                 {/* Submit button */}
                 <button
+                  suppressHydrationWarning
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full bg-primary hover:bg-primary-hover disabled:bg-primary/50 text-white font-semibold py-4 px-6 text-sm tracking-wider flex items-center justify-center space-x-2 transition-all duration-200 cursor-pointer"
@@ -392,7 +420,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 bg-red-50 border border-red-200 text-red-800 text-sm font-medium text-center"
                   >
-                    Please fill out all fields before submitting.
+                    {errorMessage || "Please fill out all fields before submitting."}
                   </motion.div>
                 )}
               </form>

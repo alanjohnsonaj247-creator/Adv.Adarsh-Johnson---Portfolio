@@ -115,6 +115,7 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          suppressHydrationWarning
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="lg:hidden text-charcoal hover:text-primary focus:outline-none p-1"
           aria-label="Toggle mobile menu"

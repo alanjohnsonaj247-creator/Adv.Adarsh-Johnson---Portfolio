@@ -182,6 +182,7 @@ export default function Experience() {
         <div className="flex justify-center mb-16">
           <div className="bg-white border border-borderGray p-1 flex space-x-1 shadow-sm">
             <button
+              suppressHydrationWarning
               onClick={() => setActiveTab("internships")}
               className={`flex items-center space-x-2 px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
                 activeTab === "internships"
@@ -193,6 +194,7 @@ export default function Experience() {
               <span>Legal Internships</span>
             </button>
             <button
+              suppressHydrationWarning
               onClick={() => setActiveTab("organizational")}
               className={`flex items-center space-x-2 px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
                 activeTab === "organizational"
