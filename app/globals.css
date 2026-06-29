@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #3C2415;
+  --color-primary-hover: #4E311F;
+  --color-cream: #DDD9CE;
+  --color-charcoal: #3C2415;
+  --color-border-gray: #B5AFA4;
+  --color-borderGray: #B5AFA4;
+  --color-white: #F8F6F2;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #DDD9CE;
+  --foreground: #3C2415;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom styles for professional scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #DDD9CE;
+}
+::-webkit-scrollbar-thumb {
+  background: #3C2415;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4E311F;
+}
+
+/* Class helper for Garamond typography */
+.font-serif-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Fine-precision legal grid paper background pattern */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(60, 36, 21, 0.05) 1.2px, transparent 1.2px);
+  background-size: 32px 32px;
 }
